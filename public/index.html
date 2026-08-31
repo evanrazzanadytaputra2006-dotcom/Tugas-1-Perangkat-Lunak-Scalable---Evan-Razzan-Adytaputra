@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aplikasi Puisi</title>
+</head>
+
+<body>
+
+    <h1>Aplikasi Puisi</h1>
+    <h2>Login</h2>
+
+    <input id="loginUsername" placeholder="Username">
+    <br><br>
+
+    <input id="loginPassword" type="password" placeholder="Password">
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <p id="loginMessage"></p>
+
+    <h2>Register</h2>
+
+    <input id="registerUsername" placeholder="Username">
+    <br><br>
+
+    <input id="registerNama" placeholder="Nama">
+    <br><br>
+
+    <input id="registerPassword" type="password" placeholder="Password">
+    <br><br>
+
+    <button onclick="register()">Register</button>
+
+    <p id="registerMessage"></p>
+
+
+    <h2>Submit Puisi</h2>
+
+    <input id="judul" placeholder="Judul puisi">
+    <br><br>
+
+    <input id="tanggal" type="date">
+    <br><br>
+
+    <textarea id="isi" placeholder="Isi puisi"></textarea>
+    <br><br>
+
+    <input id="kategori" placeholder="Kategori">
+    <br><br>
+
+    <input id="keyword" placeholder="Keyword">
+    <br><br>
+
+    <button onclick="submitPuisi()">Simpan Puisi</button>
+    <p id="puisiMessage"></p>
+
+
+    <h2>Puisi Saya</h2>
+    <button onclick="lihatPuisi()">Lihat Puisi</button>
+
+    <ul id="daftarPuisi"></ul>
+
+
+    <script>
+        async function login() {
+            let username = document.getElementById("loginUsername").value;
+            let password = document.getElementById("loginPassword").value;
+            let response = await fetch("/?aksi=login", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            let data = await response.json();
+
+            document.getElementById("loginMessage").innerText = data.message;
+        }
+
+
+        //register
+        async function register() {
+
+            let username = document.getElementById("registerUsername").value;
+            let nama = document.getElementById("registerNama").value;
+            let password = document.getElementById("registerPassword").value;
+            let response = await fetch("/?aksi=register", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    nama: nama,
+                    password: password
+                })
+            });
+
+            let data = await response.json();
+            document.getElementById("registerMessage").innerText = data.message;
+        }
+
+
+        //submit puisi
+        async function submitPuisi() {
+
+            let judul = document.getElementById("judul").value;
+            let tanggal = document.getElementById("tanggal").value;
+            let isi = document.getElementById("isi").value;
+            let kategori = document.getElementById("kategori").value;
+            let keyword = document.getElementById("keyword").value;
+            let response = await fetch("/?aksi=submit_puisi", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    judul: judul,
+                    tgl_submit: tanggal,
+                    isi: isi,
+                    kategori: kategori,
+                    keyword: keyword
+                })
+            });
+
+            let data = await response.json();
+            document.getElementById("puisiMessage").innerText = data.message;
+        }
+
+
+        //lihat puisi
+        async function lihatPuisi() {
+
+            let response = await fetch("/?aksi=daftar_puisi");
+            let data = await response.json();
+            let daftar = document.getElementById("daftarPuisi");
+            daftar.innerHTML = "";
+
+            for (let puisi of data.puisi) {
+                let item = document.createElement("li");
+                item.innerText =
+                    puisi.tgl_submit +
+                    " - " +
+                    puisi.judul +
+                    " - " +
+                    puisi.kategori;
+                daftar.appendChild(item);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
