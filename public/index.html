@@ -2,70 +2,182 @@
 <html>
 <head>
     <title>Aplikasi Puisi</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        h2 {
+            color: #444;
+            margin-top: 15px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .message {
+            color: #555;
+        }
+
+        #daftarPuisi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0;
+        }
+
+        .puisi {
+            background-color: white;
+            width: 200px;
+            height: 200px;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .puisi h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .puisi p {
+            color: #666;
+            margin: 8px 0;
+        }
+    </style>
 </head>
 
 <body>
 
     <h1>Aplikasi Puisi</h1>
-    <h2>Login</h2>
 
-    <input id="loginUsername" placeholder="Username">
-    <br><br>
+    <div class="box">
 
-    <input id="loginPassword" type="password" placeholder="Password">
-    <br><br>
+        <h2>Login</h2>
 
-    <button onclick="login()">Login</button>
+        <input id="loginUsername" placeholder="Username">
 
-    <p id="loginMessage"></p>
+        <input id="loginPassword"
+               type="password"
+               placeholder="Password">
 
-    <h2>Register</h2>
+        <button onclick="login()">Login</button>
 
-    <input id="registerUsername" placeholder="Username">
-    <br><br>
+        <p id="loginMessage" class="message"></p>
 
-    <input id="registerNama" placeholder="Nama">
-    <br><br>
-
-    <input id="registerPassword" type="password" placeholder="Password">
-    <br><br>
-
-    <button onclick="register()">Register</button>
-
-    <p id="registerMessage"></p>
+    </div>
 
 
-    <h2>Submit Puisi</h2>
+    <div class="box">
+        <h2>Register</h2>
+        <input id="registerUsername"
+               placeholder="Username">
 
-    <input id="judul" placeholder="Judul puisi">
-    <br><br>
+        <input id="registerNama"
+               placeholder="Nama">
 
-    <input id="tanggal" type="date">
-    <br><br>
+        <input id="registerPassword"
+               type="password"
+               placeholder="Password">
 
-    <textarea id="isi" placeholder="Isi puisi"></textarea>
-    <br><br>
+        <button onclick="register()">Register</button>
 
-    <input id="kategori" placeholder="Kategori">
-    <br><br>
+        <p id="registerMessage" class="message"></p>
 
-    <input id="keyword" placeholder="Keyword">
-    <br><br>
-
-    <button onclick="submitPuisi()">Simpan Puisi</button>
-    <p id="puisiMessage"></p>
+    </div>
 
 
-    <h2>Puisi Saya</h2>
-    <button onclick="lihatPuisi()">Lihat Puisi</button>
+    <div class="box">
+        <h2>Submit Puisi</h2>
+        <input id="judul"
+               placeholder="Judul puisi">
 
-    <ul id="daftarPuisi"></ul>
+        <input id="tanggal"
+               type="date">
+
+        <textarea id="isi"
+                  placeholder="Isi puisi"></textarea>
+
+        <input id="kategori"
+               placeholder="Kategori">
+
+        <input id="keyword"
+               placeholder="Keyword">
+
+        <button onclick="submitPuisi()">
+            Simpan Puisi
+        </button>
+
+        <p id="puisiMessage" class="message"></p>
+
+    </div>
+
+
+    <div class="box">
+
+        <h2>Puisi Saya</h2>
+
+        <button onclick="lihatPuisi()">
+            Lihat Puisi
+        </button>
+
+        <div id="daftarPuisi"></div>
+
+    </div>
 
 
     <script>
         async function login() {
-            let username = document.getElementById("loginUsername").value;
-            let password = document.getElementById("loginPassword").value;
+
+            let username =
+                document.getElementById("loginUsername").value;
+
+            let password =
+                document.getElementById("loginPassword").value;
+
             let response = await fetch("/?aksi=login", {
                 method: "POST",
 
@@ -81,22 +193,29 @@
 
             let data = await response.json();
 
-            document.getElementById("loginMessage").innerText = data.message;
+            document.getElementById("loginMessage").innerText =
+                data.message;
         }
 
 
-        //register
         async function register() {
 
-            let username = document.getElementById("registerUsername").value;
-            let nama = document.getElementById("registerNama").value;
-            let password = document.getElementById("registerPassword").value;
+            let username =
+                document.getElementById("registerUsername").value;
+
+            let nama =
+                document.getElementById("registerNama").value;
+
+            let password =
+                document.getElementById("registerPassword").value;
+
             let response = await fetch("/?aksi=register", {
                 method: "POST",
 
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     username: username,
                     nama: nama,
@@ -105,18 +224,30 @@
             });
 
             let data = await response.json();
-            document.getElementById("registerMessage").innerText = data.message;
+
+            document.getElementById("registerMessage").innerText =
+                data.message;
         }
 
 
         //submit puisi
         async function submitPuisi() {
 
-            let judul = document.getElementById("judul").value;
-            let tanggal = document.getElementById("tanggal").value;
-            let isi = document.getElementById("isi").value;
-            let kategori = document.getElementById("kategori").value;
-            let keyword = document.getElementById("keyword").value;
+            let judul =
+                document.getElementById("judul").value;
+
+            let tanggal =
+                document.getElementById("tanggal").value;
+
+            let isi =
+                document.getElementById("isi").value;
+
+            let kategori =
+                document.getElementById("kategori").value;
+
+            let keyword =
+                document.getElementById("keyword").value;
+
             let response = await fetch("/?aksi=submit_puisi", {
                 method: "POST",
 
@@ -134,27 +265,40 @@
             });
 
             let data = await response.json();
-            document.getElementById("puisiMessage").innerText = data.message;
+
+            document.getElementById("puisiMessage").innerText =
+                data.message;
         }
 
 
         //lihat puisi
         async function lihatPuisi() {
 
-            let response = await fetch("/?aksi=daftar_puisi");
-            let data = await response.json();
-            let daftar = document.getElementById("daftarPuisi");
+            let response =
+                await fetch("/?aksi=daftar_puisi");
+
+            let data =
+                await response.json();
+
+            let daftar =
+                document.getElementById("daftarPuisi");
+
             daftar.innerHTML = "";
 
+
             for (let puisi of data.puisi) {
-                let item = document.createElement("li");
-                item.innerText =
-                    puisi.tgl_submit +
-                    " - " +
-                    puisi.judul +
-                    " - " +
-                    puisi.kategori;
-                daftar.appendChild(item);
+
+                let card =
+                    document.createElement("div");
+
+                card.className = "puisi";
+
+                card.innerHTML =
+                    "<h3>" + puisi.judul + "</h3>" +
+                    "<p>" + puisi.tgl_submit + "</p>" +
+                    "<p>" + puisi.kategori + "</p>";
+
+                daftar.appendChild(card);
             }
         }
 
@@ -162,3 +306,4 @@
 
 </body>
 </html>
+
