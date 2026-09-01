@@ -3,14 +3,15 @@ const fs = require("fs");
 const crypto = require("crypto");
 const mysql = require("mysql2/promise");
 const { URL } = require("url");
+require("dotenv").config();
 
 
 // Connect to database
 const db = mysql.createPool({
     host: "localhost",
     user: "root",
-    password: "",
-    database: "puisidb"
+    password: process.env.DB_PASSWORD,
+    database: "puisi"
 });
 const sessions = {};
 
